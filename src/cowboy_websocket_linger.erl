@@ -291,6 +291,7 @@ takeover(Parent, Ref, Socket, Transport, Opts, Buffer,
 		{State0=#state{opts=WsOpts, handler=Handler, req=Req}, HandlerState}) ->
 	case Req of
 		#{version := 'HTTP/3'} -> ok;
+		_ when map_get(ranch_remove_connection, Opts) =:= false -> ok;
 		%% @todo We should have an option to disable this behavior.
 		_ -> ranch:remove_connection(Ref)
 	end,
